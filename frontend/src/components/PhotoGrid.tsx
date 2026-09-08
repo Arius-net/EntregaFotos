@@ -297,6 +297,14 @@ export default function PhotoGrid({ photos, freeLimit, extraPrice, galleryId, cl
     window.location.href = `${API_URL}/api/downloads/${galleryId}/zip?token=${token}`;
   };
 
+  const handleSelectAll = () => {
+    if (selectedIds.size === filteredPhotos.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(filteredPhotos.map(p => p.id)));
+    }
+  };
+
   // Cálculos de precios y límites
   const selectedCount = selectedIds.size;
   const newSelectedCount = Array.from(selectedIds).filter(id => !unlockedIds.has(id)).length;
@@ -356,6 +364,23 @@ export default function PhotoGrid({ photos, freeLimit, extraPrice, galleryId, cl
               <span className="opacity-80">, dale clic derecho y elige "Extraer Todo".</span>
             </p>
           </div>
+        </div>
+      )}
+
+      {/* Controles y Seleccionar Todas */}
+      {filteredPhotos.length > 0 && (
+        <div className="flex justify-between items-center mb-6 px-2">
+          <span className="text-gray-400 text-sm font-medium">{filteredPhotos.length} fotos en esta carpeta</span>
+          <button
+            onClick={handleSelectAll}
+            className="text-sm font-bold bg-white/10 hover:bg-white/20 px-5 py-2 rounded-full transition-all border border-white/10 shadow-lg text-white flex items-center gap-2"
+          >
+            {selectedIds.size === filteredPhotos.length ? (
+              <><span>✕</span> Deseleccionar todas</>
+            ) : (
+              <><span>✓</span> Seleccionar todas</>
+            )}
+          </button>
         </div>
       )}
 
